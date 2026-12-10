@@ -87,3 +87,20 @@ export async function openSession(id: Id): Promise<Session | undefined> {
   const t = await getTournament(id)
   return t && new Session(t, await getPlayers(id), await getLog(id))
 }
+
+/** For screens: opens the tournament for as long as the screen is shown. */
+export function useSession(id: () => Id) {
+  const box: { s?: Session; missing: boolean } = $state({ missing: false })
+  $effect(() => {
+    let alive = true
+    let opened: Session | undefined
+    openSession(id()).then((s) => {
+      if (!alive) return s?.close()
+      opened = s
+      box.s = s
+      box.missing = !s
+    })
+    return () => { alive = false; opened?.close() }
+  })
+  return box
+}
