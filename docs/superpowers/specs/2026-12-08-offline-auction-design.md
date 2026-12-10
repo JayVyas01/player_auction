@@ -136,26 +136,26 @@ Phase 2 reuses this module unchanged.
    End auction.
 5. **Big screen** — read-only second window for a projector, same laptop,
    updates live. No controls, large type.
-6. **Teams / Results** — squads with prices; export (below); printable sheet;
+6. **Teams / Results** — headline numbers; top 10 buys; a table with one row
+   per team (captain, players, spent, purse left) that opens to list that
+   team's players with name and price; export (below); printable sheet;
    backup.
+
+Everywhere: text that doesn't fit wraps onto the next line rather than being
+cut off or squeezed beside other text.
 
 ### Results file for captains
 
 Requested by the owner: once the auction ends (or any time after it starts),
 the organiser can create a results file to send to captains.
 
-- **One file** (owner's decision, 2026-12-10): every player in one table,
-  sorted by team in the order teams were set up; within a team the captain
-  first, then by price, highest first. Unsold players come last under
-  "Unsold". Columns: team, player, price, then the displayed columns.
-- The organiser picks **Excel or CSV** for that same file; there are no
-  per-team files.
+- **One results file** (owner's decision after the mockup review), Excel or
+  CSV: every sold player, sorted by team — team, player, price, and the
+  displayed columns. No per-team files.
 - Column headers use the app's current language.
 - Builder's call: on phones and tablets a **Share** button hands the file
   straight to WhatsApp / email where the device supports it; elsewhere it
   downloads. The app itself never sends anything.
-- The Results screen shows the **top 10 buys** (player, team, price) above
-  the team squads.
 
 Visual direction, mockups and exact layout are the builder's to propose; the
 owner approves mockups before screens are built.
