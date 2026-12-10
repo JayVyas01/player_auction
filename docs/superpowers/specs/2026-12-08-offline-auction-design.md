@@ -64,6 +64,8 @@ is used for the Phase 2 server, which only relays messages.
 - After all players have come up, unsold players can be re-run for any number
   of rounds. The auction can be ended at any time.
 - Progress file kept alongside development; PRs merge into `dev`.
+- A CSV/Excel results file can be created to send to captains after the
+  auction.
 
 ## Calls made by the builder (correct any of these)
 
@@ -134,8 +136,24 @@ Phase 2 reuses this module unchanged.
    End auction.
 5. **Big screen** — read-only second window for a projector, same laptop,
    updates live. No controls, large type.
-6. **Teams / Results** — squads with prices; export to Excel and a printable
-   sheet; backup.
+6. **Teams / Results** — squads with prices; export (below); printable sheet;
+   backup.
+
+### Results file for captains
+
+Requested by the owner: once the auction ends (or any time after it starts),
+the organiser can create a results file to send to captains.
+
+- **Excel:** one workbook — a Summary sheet (team, captain, players bought,
+  amount spent, purse left) plus one sheet per team (player, price, and the
+  displayed columns). Unsold players get their own sheet.
+- **CSV:** one file with every sold player (team, player, price, displayed
+  columns), plus an option for one file per team, so each captain can get
+  just their own squad.
+- Column headers use the app's current language.
+- Builder's call: on phones and tablets a **Share** button hands the file
+  straight to WhatsApp / email where the device supports it; elsewhere it
+  downloads. The app itself never sends anything.
 
 Visual direction, mockups and exact layout are the builder's to propose; the
 owner approves mockups before screens are built.
