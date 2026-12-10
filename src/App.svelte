@@ -2,9 +2,14 @@
   import type { Component } from 'svelte'
   import { i18n, languages, setLang, t, type Lang } from './lib/i18n.svelte'
   import Home from './screens/Home.svelte'
+  import Setup from './screens/Setup.svelte'
+  import Players from './screens/Players.svelte'
+  import Auction from './screens/Auction.svelte'
+  import BigScreen from './screens/BigScreen.svelte'
+  import Results from './screens/Results.svelte'
 
-  // Screens added by later tasks register here: name → component taking { id }.
-  const screens: Record<string, Component<{ id: string }>> = {}
+  // #/t/:id/<name> → screen
+  const screens: Record<string, Component<{ id: string }>> = { setup: Setup, players: Players, auction: Auction, screen: BigScreen, results: Results }
 
   let hash = $state(location.hash)
   $effect(() => {
