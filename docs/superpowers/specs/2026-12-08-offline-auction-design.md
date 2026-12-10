@@ -144,16 +144,18 @@ Phase 2 reuses this module unchanged.
 Requested by the owner: once the auction ends (or any time after it starts),
 the organiser can create a results file to send to captains.
 
-- **Excel:** one workbook — a Summary sheet (team, captain, players bought,
-  amount spent, purse left) plus one sheet per team (player, price, and the
-  displayed columns). Unsold players get their own sheet.
-- **CSV:** one file with every sold player (team, player, price, displayed
-  columns), plus an option for one file per team, so each captain can get
-  just their own squad.
+- **One file** (owner's decision, 2026-12-10): every player in one table,
+  sorted by team in the order teams were set up; within a team the captain
+  first, then by price, highest first. Unsold players come last under
+  "Unsold". Columns: team, player, price, then the displayed columns.
+- The organiser picks **Excel or CSV** for that same file; there are no
+  per-team files.
 - Column headers use the app's current language.
 - Builder's call: on phones and tablets a **Share** button hands the file
   straight to WhatsApp / email where the device supports it; elsewhere it
   downloads. The app itself never sends anything.
+- The Results screen shows the **top 10 buys** (player, team, price) above
+  the team squads.
 
 Visual direction, mockups and exact layout are the builder's to propose; the
 owner approves mockups before screens are built.

@@ -24,7 +24,7 @@
 ## Review Focus
 
 1. **Hindi/Gujarati in a CSV opened in Excel** → must not show garbage. Export CSV with a UTF-8 BOM. Test in Task 13.
-2. **Team names that are invalid or clash as Excel sheet names** (over 31 chars, contain `/ \ ? * [ ] :`, two teams with the same first 31 chars) → workbook still builds, sheet names cleaned and de-duplicated. Test in Task 13.
+2. **Text in the results file that Excel would read as a formula or number** (a name starting with `=`, `+`, `-`, `@`; a phone-like `0987…` value) → shown exactly as typed. Test in Task 13.
 3. **Amounts typed as `1,00,000`, `2000.0`, ` 500 `, or in Devanagari/Gujarati digits (`२०००`, `૨૦૦૦`)** → read as whole numbers; junk is refused, not read as 0. Test in Task 2 (`parseAmount`).
 4. **Sorting by a column with mixed numbers, text and blanks** (e.g. grade `A`, `B`, ``; age `9`, `10`) → numbers sort as numbers, blanks last. Test in Task 4.
 5. **Auction screen open in two tabs, both writing** → the second write is refused with a "reload" message instead of silently overwriting the log. Test in Task 5 (`saveLog` revision check).
@@ -53,7 +53,7 @@ src/
     session.svelte.ts             open tournament: reactive state + actions + broadcast
     importer.ts                   readSheet, mapRows
     photos.ts                     driveFileId, photoUrl, fitSize, compress, fetchPhoto
-    exporter.ts                   resultsWorkbook, resultsCsv, sheetName
+    exporter.ts                   resultsRows, resultsFile, topBuys
     backup.ts                     toBackup, fromBackup
     share.ts                      shareOrDownload
   ui/                             Button, Field, Card, Avatar, Modal, Stepper
@@ -390,23 +390,16 @@ test('only ticked columns end up in fields', () => {});
 - Test: `tests/exporter.test.ts`, `tests/backup.test.ts`
 
 **Interfaces:**
-- Produces: `sheetName(name: string, taken: Set<string>): string` (strip `/ \ ? * [ ] :`, cut to 31 chars, add ` (2)`… while keeping ≤ 31, never empty); `resultsWorkbook(t, players, state, label: (key) => string): XLSX.WorkBook` — sheets *Summary* (team, captain, players, spent, purse left), one per team (player, price, `t.columns`), *Unsold*; `resultsCsv(t, players, state, label, teamId?: Id): string` — starts with `﻿`, columns team, player, price, `t.columns`. `toBackup(t, players, steps): Promise<string>` → JSON `{ v: 1, tournament, players (photo as data URL), steps }`; `fromBackup(json: string): Promise<{ t; players; steps }>` — new tournament id, throws `Error('badBackup')` on wrong shape or `v`.
+- Produces: `resultsRows(t, players, state, label: (key) => string): string[][]` — header row then one row per player: sorted by team in `t.teams` order, captain first, then price high→low; unsold last with team `label('results.unsold')`; columns team, player, price, `t.columns`. `resultsFile(rows, kind: 'xlsx' | 'csv'): Blob` — one sheet / one CSV starting with `\uFEFF`, every cell written as text. `topBuys(t, players, state, n = 10): { name; team; price }[]` — highest prices, captains at 0 excluded. `toBackup(t, players, steps): Promise<string>` → JSON `{ v: 1, tournament, players (photo as data URL), steps }`; `fromBackup(json: string): Promise<{ t; players; steps }>` — new tournament id, throws `Error('badBackup')` on wrong shape or `v`.
 
 - [ ] **Step 1: Write the failing tests**
 
 ```ts
-test('summary totals match the state', () => {});
-test('awkward team names still give valid unique sheet names', () => {
-  const taken = new Set<string>();
-  const a = sheetName('Royal Challengers / Super Kings Gandhinagar', taken);
-  const b = sheetName('Royal Challengers / Super Kings Gandhinagar 2', taken);
-  expect(a.length).toBeLessThanOrEqual(31);
-  expect(a).not.toMatch(/[\/\\?*\[\]:]/);
-  expect(b).not.toBe(a);
-});
+test('rows are sorted by team order, captain first, then price high to low; unsold last', () => {});
+test('a name like =SUM(A1) or 0987 stays text', () => {});
 test('CSV starts with a BOM and keeps Hindi text and commas intact', () => {});
-test('per-team CSV has only that team', () => {});
 test('headers follow the label function', () => {});
+test('top buys: highest first, at most n, captains excluded', () => {});
 test('backup round-trips tournament, players, photo bytes and log', async () => {});
 test('restoring junk throws badBackup', async () => {});
 ```
@@ -423,10 +416,10 @@ test('restoring junk throws badBackup', async () => {});
 **Interfaces:**
 - Produces: `shareOrDownload(blob: Blob, filename: string): Promise<void>` — `navigator.canShare({ files })` → `navigator.share`, else `<a download>`.
 
-- [ ] **Step 1:** Results: team cards with squads and prices, Summary strip, buttons *Excel (all teams)*, *CSV (all)*, *CSV per team* (one button per team), *Print* (print stylesheet: one team per page), *Backup*. File names `<tournament>-results.xlsx`, `<tournament>-<team>.csv`.
+- [ ] **Step 1:** Results per the approved mockup: stats strip, *Top 10 buys*, team cards with squads and prices; one *Share results file* button with an Excel / CSV switch, *Print* (one team per page), *Backup*. File name `<tournament>-results.xlsx` / `.csv`.
 - [ ] **Step 2:** Captain via auction mode: "Mark captain" on each roster player; saves `team.captainId`.
 - [ ] **Step 3:** Home "Restore from backup": file pick → `fromBackup` → save → open it; `badBackup` shows a friendly message.
-- [ ] **Step 4:** Verify: open the Excel and a per-team CSV with Hindi names in Excel/Numbers; share sheet appears in the phone-width preview where supported; backup → delete → restore → auction state identical.
+- [ ] **Step 4:** Verify: open the Excel and the CSV with Hindi names in Excel/Numbers; share sheet appears in the phone-width preview where supported; backup → delete → restore → auction state identical.
 - [ ] **Step 5:** Commit `feat: results screen, sharing and restore`. Update `PROGRESS.md`, open PR 6, merge.
 
 ### Task 15: Polish, translation review, deploy
