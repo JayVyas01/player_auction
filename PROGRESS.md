@@ -11,11 +11,12 @@ Design: [docs/superpowers/specs/2026-12-08-offline-auction-design.md](docs/super
 - 2026-12-10 — PR 4: all screens built from the approved mockups — home, setup, players (import, photos, manual entry), auction, big screen, results (one results file in Excel or CSV, top 10 buys, team table), backup and restore. Full English, Hindi and Gujarati text. Tested end to end in the browser at phone and laptop sizes.
 
 ## In progress
+- Live app (published from `dev` on every merge): https://jayvyas01.github.io/player_auction/
 - Owner review of Hindi and Gujarati wording (`src/lib/locales/hi.json`, `gu.json`); written by Claude, needs a native speaker's check.
 - Photo download test waiting for one public Google Drive photo link from the owner.
 
 ## Next
-- PR 5: polish pass, Lighthouse check, publish on GitHub Pages.
+- Polish pass and Lighthouse check.
 - Then: ask the owner before merging `dev` into `main`.
 
 ## Decisions
@@ -28,3 +29,4 @@ Design: [docs/superpowers/specs/2026-12-08-offline-auction-design.md](docs/super
 - 2026-12-10 — Restoring a backup gives the tournament and players new ids, so it never overwrites the original on the same device.
 - 2026-12-10 — The Excel library is now in the app (import and results file), so the offline download is ~960 KB. It must be cached for offline use anyway.
 - 2026-12-10 — A player can be captain of only one team; already-chosen captains are greyed out in the list.
+- 2026-12-10 — Published with GitHub Pages from `dev` (owner approved). Workflow `.github/workflows/pages.yml` uses the same plain clone as CI.
