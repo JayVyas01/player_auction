@@ -1,0 +1,5 @@
+{
+  "app.name": "Player Auction",
+  "home.title": "Your tournaments",
+  "auction.playerOf": "Player {n} of {total}"
+}

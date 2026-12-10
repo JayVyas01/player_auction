@@ -1,0 +1,24 @@
+:root {
+  --navy: #0f1b3d;
+  --ink: #16213e;
+  --muted: #5b6478;
+  --bg: #f5f3ee;
+  --card: #ffffff;
+  --accent: #e8492f;
+  --gold: #f2b134;
+  --ok: #1f9d6b;
+  --line: #e4e0d8;
+  --radius: 14px;
+  --gap: 16px;
+  --shadow: 0 2px 10px rgb(15 27 61 / 0.08);
+  font-family: 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Gujarati', system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }
+button, input, select { font: inherit; }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 var(--gap); }
