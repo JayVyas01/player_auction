@@ -31,3 +31,4 @@ Design: [docs/superpowers/specs/2026-12-08-offline-auction-design.md](docs/super
 - 2026-12-10 — A player can be captain of only one team; already-chosen captains are greyed out in the list.
 - 2026-12-10 — Published with GitHub Pages from `dev` (owner approved). Workflow `.github/workflows/pages.yml` uses the same plain clone as CI.
 - 2026-12-18 — Drive photos load from `lh3.googleusercontent.com`: `drive.google.com/thumbnail` cannot be read by a web page even for shared files. Waits and retries on "too many requests".
+- 2026-12-18 — Setup order is rules → players → teams → start, so captains can be picked from the player list (owner request). Importing again keeps players matched by name, with their captain role and photo.

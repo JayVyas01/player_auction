@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest'
 import * as XLSX from 'xlsx'
-import { mapRows, readSheet, type Mapping } from '../src/lib/importer'
+import { mapRows, readSheet, type Mapping, keepKnown } from '../src/lib/importer'
+import type { Player } from '../src/lib/types'
 
 const table = [
   ['Name', 'Role', 'Age', 'Photo', 'Base'],
@@ -71,4 +72,20 @@ test('a CSV saved by Excel with a BOM keeps a clean first header', () => {
 test('columns with no heading and no data are left out', () => {
   const data = new TextEncoder().encode('Name,,\nRavi,,x\n').buffer as ArrayBuffer
   expect(readSheet(data).headers).toEqual(['Name', 'Column 3'])
+})
+
+test('importing again keeps the same player (id and photo) when the name matches', () => {
+  const photo = new Blob(['x'])
+  const old: Player[] = [
+    { id: 'a', tournamentId: 't', seq: 0, name: 'Ravi', fields: {}, photoUrl: 'u1', photo },
+    { id: 'b', tournamentId: 't', seq: 1, name: 'Amit', fields: {}, photoUrl: 'u2', photo },
+  ]
+  const again = keepKnown([
+    { seq: 0, name: 'ravi', fields: {}, photoUrl: 'u1' },
+    { seq: 1, name: 'Amit', fields: {}, photoUrl: 'new' },
+    { seq: 2, name: 'Amit', fields: {} },
+  ], old, 't')
+  expect(again.map((p) => p.id).slice(0, 2)).toEqual(['a', 'b'])
+  expect(again[2].id).not.toBe('b') // a second Amit is a new player
+  expect(again.map((p) => !!p.photo)).toEqual([true, false, false])
 })

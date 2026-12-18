@@ -8,7 +8,7 @@
   const box = useSession(() => id)
   const s = $derived(box.s)
 
-  const steps = ['setup.step.rules', 'setup.step.teams', 'setup.step.players', 'setup.step.start']
+  const steps = ['setup.step.rules', 'setup.step.players', 'setup.step.teams', 'setup.step.start']
   const key = $derived('setup-step-' + id)
   let step = $state(0)
   $effect(() => { try { step = Number(sessionStorage.getItem(key)) || 0 } catch {} })
@@ -80,6 +80,12 @@
       </section>
     {:else if step === 1}
       <section class="card">
+        <h2>{t('setup.step.players')}</h2>
+        <p class="muted">{t('setup.playersCount', { n: s.playerList.length })}</p>
+        <a class="btn dark" href="#/t/{id}/players">{t('setup.openPlayers')}</a>
+      </section>
+    {:else if step === 2}
+      <section class="card">
         <div class="spread">
           <h2>{t('setup.step.teams')}</h2>
           <span class="muted">{t('setup.teamsHint', { budget: s.t.rules.budget.toLocaleString('en-IN'), squad: s.t.rules.maxSquad })}</span>
@@ -104,12 +110,6 @@
           </div>
         {/each}
         <button class="btn quiet add" onclick={addTeam}>+ {t('setup.addTeam')}</button>
-      </section>
-    {:else if step === 2}
-      <section class="card">
-        <h2>{t('setup.step.players')}</h2>
-        <p class="muted">{t('setup.playersCount', { n: s.playerList.length })}</p>
-        <a class="btn dark" href="#/t/{id}/players">{t('setup.openPlayers')}</a>
       </section>
     {:else}
       <section class="card">
@@ -175,7 +175,8 @@
   .bar { height: 6px; border-radius: 3px; background: var(--line); }
   .past button { color: var(--ok); } .past .bar { background: #1f9d6b; }
   .on button { color: var(--ink); font-weight: 800; } .on .bar { background: var(--accent); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }  .team { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; padding-bottom: 14px; border-bottom: 1px solid #ece8df; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .team { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; padding-bottom: 14px; border-bottom: 1px solid #ece8df; }
   .team .field { flex: 1 1 220px; }
   .team .price { flex: 0 1 140px; }
   .remove { width: 52px; padding: 0; font-size: 22px; color: var(--muted); }

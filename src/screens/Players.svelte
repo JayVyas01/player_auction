@@ -1,7 +1,7 @@
 <script lang="ts">
   import { money } from '../lib/format'
   import { t } from '../lib/i18n.svelte'
-  import { mapRows, readSheet, type Mapping, type Problem, type Sheet } from '../lib/importer'
+  import { keepKnown, mapRows, readSheet, type Mapping, type Problem, type Sheet } from '../lib/importer'
   import { compress, fetchPhoto } from '../lib/photos'
   import { useSession } from '../lib/session.svelte'
   import { pickFile } from '../lib/share'
@@ -40,15 +40,16 @@
   async function doImport() {
     if (!s || !preview) return
     if (s.playerList.length && !confirm(t('players.confirmReplace', { n: s.playerList.length }))) return
+    const players = keepKnown(preview.players, s.playerList, id)
     for (const p of s.playerList) await deletePlayer(p.id)
     s.players = {}
-    const players: Player[] = preview.players.map((p) => ({ ...p, id: crypto.randomUUID(), tournamentId: id }))
+    for (const x of s.t.teams) if (!players.some((p) => p.id === x.captainId)) x.captainId = undefined
     s.t.columns = mapping.show
     await s.saveTournament()
     await s.savePlayers(players)
     lastProblems = preview.problems
     sheet = undefined
-    downloadPhotos(players.filter((p) => p.photoUrl))
+    downloadPhotos(players.filter((p) => p.photoUrl && !p.photo))
   }
 
   // ---- photos ----

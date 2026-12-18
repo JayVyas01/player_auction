@@ -59,3 +59,13 @@ export function mapRows(rows: Record<string, string>[], mapping: Mapping, firstR
   })
   return { players, problems }
 }
+
+/** Players from a new import; one already known by name keeps its id (so captains stay) and its photo if the link is the same. */
+export function keepKnown(imported: ImportedPlayer[], old: Player[], tournamentId: string): Player[] {
+  const left = [...old]
+  return imported.map((p) => {
+    const i = left.findIndex((o) => o.name.toLowerCase() === p.name.toLowerCase())
+    const known = i < 0 ? undefined : left.splice(i, 1)[0]
+    return { ...p, id: known?.id ?? crypto.randomUUID(), tournamentId, photo: known?.photoUrl === p.photoUrl ? known?.photo : undefined }
+  })
+}
