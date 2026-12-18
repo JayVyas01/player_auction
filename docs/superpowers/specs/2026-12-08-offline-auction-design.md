@@ -128,7 +128,7 @@ Phase 2 reuses this module unchanged.
 
 1. **Home** — list of tournaments, "New tournament", "Restore from backup",
    language switch.
-2. **Setup** — four short steps: rules → teams → players → review. Can be
+2. **Setup** — four short steps: rules → players → teams → review. Can be
    left and resumed.
 3. **Players** — import file or add by hand; edit; photo status.
 4. **Auction** — current player (photo + chosen columns), team picker, price,
