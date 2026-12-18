@@ -1,0 +1,17 @@
+name: CI
+on:
+  push: { branches: [dev, main] }
+  pull_request: { branches: [dev, main] }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      # actions/checkout cannot fetch SHA-256 repositories; a plain clone can.
+      - run: git clone --depth 1 --branch "$BRANCH" "https://github.com/${{ github.repository }}" .
+        env: { BRANCH: "${{ github.head_ref || github.ref_name }}" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
