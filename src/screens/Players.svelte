@@ -53,27 +53,26 @@
 
   // ---- photos ----
   let progress = $state({ done: 0, total: 0 })
-  let failed: string[] = $state([])
+  const downloading = $derived(progress.done < progress.total)
+  // Worked out from the saved players, so "Try again" is still there after closing the app.
+  const failed = $derived(s?.playerList.filter((p) => p.photoUrl && !p.photo) ?? [])
 
   async function downloadPhotos(list: Player[]) {
     progress = { done: 0, total: list.length }
-    failed = failed.filter((fid) => !list.some((p) => p.id === fid))
     const queue = [...list]
     const worker = async () => {
       for (let p = queue.shift(); p; p = queue.shift()) {
         try {
           const photo = await fetchPhoto(p.photoUrl!)
           await s!.savePlayers([{ ...s!.players[p.id], photo }])
-        } catch {
-          failed.push(p.id)
-        }
+        } catch { /* stays in `failed` */ }
         progress.done++
       }
     }
     await Promise.all([worker(), worker(), worker(), worker()])
   }
 
-  const retry = () => downloadPhotos(failed.map((fid) => s!.players[fid]).filter(Boolean))
+  const retry = () => downloadPhotos(failed)
 
   async function photoFolder(e: Event & { currentTarget: HTMLInputElement }) {
     const files = [...(e.currentTarget.files ?? [])].filter((f) => f.type.startsWith('image/'))
@@ -83,7 +82,6 @@
       const f = byName.get(p.name.trim().toLowerCase())
       if (!f) continue
       await s!.savePlayers([{ ...p, photo: await compress(f) }])
-      failed = failed.filter((fid) => fid !== p.id)
       matched++
     }
     alert(t('players.folderMatched', { n: matched, total: s!.playerList.length }))
@@ -99,7 +97,6 @@
   async function savePlayer(p: Player, isNew: boolean) {
     if (isNew && started) await s!.addPlayer(p)
     else await s!.savePlayers([p])
-    failed = failed.filter((fid) => fid !== p.id)
     editing = undefined
   }
 
@@ -130,13 +127,13 @@
 
   {#if started}<p class="note">{t('players.lateNote')}</p>{/if}
 
-  {#if progress.total && progress.done < progress.total}
+  {#if downloading}
     <div class="card" role="status">
       <div>{t('players.downloading', { done: progress.done, total: progress.total })}</div>
       <progress max={progress.total} value={progress.done}></progress>
     </div>
   {/if}
-  {#if failed.length}
+  {#if failed.length && !downloading}
     <div class="note spread" role="alert">
       <span>{t('players.photosFailed', { n: failed.length })}</span>
       <button class="btn" onclick={retry}>{t('players.retry')}</button>
@@ -167,7 +164,7 @@
             <tr>
               <td><Avatar name={p.name} photo={p.photo} size={40} /></td>
               <td><b>{p.name}</b>{#if isCaptain(p)} <span class="pill gold">{t('players.captain')}</span>{/if}
-                {#if failed.includes(p.id)}<div class="small warn">{t('players.noPhoto')}</div>{/if}</td>
+                {#if p.photoUrl && !p.photo && !downloading}<div class="small warn">{t('players.noPhoto')}</div>{/if}</td>
               {#each s.t.columns as c}<td>{p.fields[c]}</td>{/each}
               <td class="num">{money(p.basePrice ?? s.t.rules.basePrice)}</td>
               <td class="num"><button class="btn link" onclick={() => (editing = { ...p, fields: { ...p.fields } })}>{t('players.edit')}</button></td>

@@ -70,7 +70,7 @@ label.field > :is(input, select) { margin-top: auto; } /* inputs line up even wh
 .note.ok { background: var(--ok-bg); color: var(--ok); }
 
 .table-wrap { overflow-x: auto; }
-table.list { width: 100%; border-collapse: collapse; font-size: 16px; }
+table.list { overflow-wrap: break-word; /* whole words and phone numbers; the table scrolls if needed */ width: 100%; border-collapse: collapse; font-size: 16px; }
 table.list th { text-align: left; font-size: 14px; color: var(--muted); font-weight: 700; padding: 8px 10px; }
 table.list td { padding: 8px 10px; border-top: 1px solid #ece8df; vertical-align: middle; }
 table.list .num { text-align: right; white-space: nowrap; }

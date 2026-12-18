@@ -13,7 +13,7 @@ Design: [docs/superpowers/specs/2026-12-08-offline-auction-design.md](docs/super
 ## In progress
 - Live app (published from `dev` on every merge): https://jayvyas01.github.io/player_auction/
 - Owner review of Hindi and Gujarati wording (`src/lib/locales/hi.json`, `gu.json`); written by Claude, needs a native speaker's check.
-- Photo download test waiting for one public Google Drive photo link from the owner.
+- Photo download: tested with the Ramwadi file; all 98 photos are private, so a full test waits for the owner to share the Drive folder.
 
 ## Next
 - Polish pass and Lighthouse check.
@@ -30,3 +30,4 @@ Design: [docs/superpowers/specs/2026-12-08-offline-auction-design.md](docs/super
 - 2026-12-10 — The Excel library is now in the app (import and results file), so the offline download is ~960 KB. It must be cached for offline use anyway.
 - 2026-12-10 — A player can be captain of only one team; already-chosen captains are greyed out in the list.
 - 2026-12-10 — Published with GitHub Pages from `dev` (owner approved). Workflow `.github/workflows/pages.yml` uses the same plain clone as CI.
+- 2026-12-18 — Drive photos load from `lh3.googleusercontent.com`: `drive.google.com/thumbnail` cannot be read by a web page even for shared files. Waits and retries on "too many requests".
