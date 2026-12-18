@@ -24,7 +24,8 @@ export function readSheet(data: ArrayBuffer): Sheet {
     return name
   })
   const rows = cells.slice(top + 1).map((row) => Object.fromEntries(headers.map((h, i) => [h, row[i] ?? ''])))
-  return { headers, rows, firstRow: top + 2 }
+  const used = headers.filter((h, i) => cells[top][i] || rows.some((r) => r[h]))
+  return { headers: used, rows, firstRow: top + 2 }
 }
 
 export interface Mapping { name: string; photo?: string; basePrice?: string; show: string[] }

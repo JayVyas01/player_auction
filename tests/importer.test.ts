@@ -67,3 +67,8 @@ test('a CSV saved by Excel with a BOM keeps a clean first header', () => {
   const data = new TextEncoder().encode('﻿Name,Role\nरवि,Batsman\n').buffer as ArrayBuffer
   expect(readSheet(data).headers).toEqual(['Name', 'Role'])
 })
+
+test('columns with no heading and no data are left out', () => {
+  const data = new TextEncoder().encode('Name,,\nRavi,,x\n').buffer as ArrayBuffer
+  expect(readSheet(data).headers).toEqual(['Name', 'Column 3'])
+})
